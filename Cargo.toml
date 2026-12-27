@@ -1,0 +1,31 @@
+[workspace]
+members = ["deadbeef-plugin"]
+resolver = "3"
+
+[package]
+name = "nextplay-mer"
+version = "0.1.0"
+edition = "2024"
+description = "Offline music analysis and playlist continuation for NextPlay"
+license = "BSD-3-Clause"
+include = ["/src/**/*.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md", "/docs/*.md", "/docs/assets/icon.svg", "/scripts/*.py", "/scripts/pilot.*"]
+
+[lib]
+name = "nextplay_mer"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nextplay-mer"
+path = "src/main.rs"
+required-features = ["ffmpeg"]
+
+[features]
+default = ["ffmpeg"]
+ffmpeg = ["dep:ffmpeg-next"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+ffmpeg-next = { version = "8", optional = true }
+rusqlite = { version = "0.39", features = ["bundled"] }

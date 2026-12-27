@@ -1,0 +1,12 @@
+/datasets
+/models
+/target/
+/.venv/
+/.playwright-cli/
+/.ruff_cache/
+__pycache__/
+*.sqlite*
+*.db
+*.npz
+*.pt
+nextplay_population_v1.json

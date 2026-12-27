@@ -1,0 +1,16 @@
+[package]
+name = "deadbeef-plugin"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+
+[lib]
+name = "ddb_nextplay"
+crate-type = ["cdylib"]
+
+[dependencies]
+nextplay-mer = { path = "..", default-features = false }
+rusqlite = "0.39"
+
+[build-dependencies]
+cc = "1"
